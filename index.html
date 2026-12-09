@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modüler Kemik Fermuarlı Hoodie — İnteraktif Blueprint & Kombin Stüdyosu</title>
+  <meta name="description" content="#5 Vislon kemik fermuarlı modüler hoodie teknik blueprint ve canlı renk kombinasyonu simülasyonu." />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0c0e12;
+      --surface: #14171f;
+      --surface-2: #1b202b;
+      --border: #262c3a;
+      --border-strong: #3a4358;
+      --text: #f3f5f8;
+      --muted: #9aa4b8;
+      --accent: #f97316;
+      --accent-fg: #ffffff;
+      --grid-line: rgba(148, 163, 184, 0.08);
+      --svg-stroke: rgba(243, 245, 248, 0.72);
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #f8f9fb;
+      --border: #dfe3eb;
+      --border-strong: #c2c9d6;
+      --text: #111827;
+      --muted: #5b6476;
+      --accent: #ea580c;
+      --accent-fg: #ffffff;
+      --grid-line: rgba(15, 23, 42, 0.06);
+      --svg-stroke: rgba(17, 24, 39, 0.75);
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 24px 24px 56px; }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 6px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      h1 { font-size: 26px; }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover { opacity: 0.92; border-color: var(--accent); }
+
+    .btn-active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    }
+
+    /* Main Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-main {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 16px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Canvas */
+    .canvas-area {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      user-select: none;
+    }
+
+    /* Exploded Animations */
+    .sleeve-left, .sleeve-right, .hood-module {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exploded .sleeve-left {
+      transform: translate(-36px, 6px) rotate(-3deg);
+      transform-origin: 180px 165px;
+    }
+    .exploded .sleeve-right {
+      transform: translate(36px, 6px) rotate(3deg);
+      transform-origin: 380px 165px;
+    }
+    .exploded.modular-hood .hood-module {
+      transform: translate(0px, -24px);
+    }
+    .zipper-gap-indicator {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .exploded .zipper-gap-indicator { opacity: 1; }
+
+    .hood-gap-indicator {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .exploded.modular-hood .hood-gap-indicator { opacity: 1; }
+
+    .hotspot-btn {
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .hotspot-btn:hover { transform: scale(1.14); }
+
+    /* Engineering Callout Bar */
+    .callout-bar {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .spot-badge {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .callout-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .callout-tag {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .callout-desc {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Right Panel */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .panel-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .check-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Presets */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+    }
+
+    .preset-pill:hover { border-color: var(--accent); }
+
+    .preset-dots {
+      display: inline-flex;
+    }
+
+    .preset-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      margin-left: -3px;
+    }
+    .preset-dots span:first-child { margin-left: 0; }
+
+    /* Part Tabs (4 Clean Parts) */
+    .part-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .part-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .part-tab:hover { color: var(--text); }
+    .part-tab.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    /* Swatches */
+    .swatch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .swatch-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .swatch {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      justify-self: center;
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.selected {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    }
+
+    .color-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .custom-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .custom-picker input[type="color"] {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .info-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .info-note strong { color: var(--text); }
+
+    /* Mini Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .metric-k { font-size: 11.5px; color: var(--muted); }
+    .metric-v { font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .metric-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Grading Table Section */
+    .specs-section {
+      margin-top: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    .highlight-row td {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="meta-row">
+          <span class="badge">TECH PACK v2.1</span>
+          <span>#5 VİSLON MAT SİYAH KEMİK FERMUAR</span>
+          <span>•</span>
+          <span>52 CM EVRENSEL KOL EVİ</span>
+        </div>
+        <h1>Modüler Fermuarlı Hoodie Stüdyosu</h1>
+      </div>
+      <div class="actions">
+        <button id="btnTheme" class="btn" title="Açık / Koyu Tema">Tema: Koyu</button>
+        <button id="btnRandom" class="btn">Rastgele Kombin</button>
+        <button id="btnExportPng" class="btn">PNG İndir</button>
+        <button id="btnShareLink" class="btn btn-primary">Paylaşım Linkini Kopyala</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="grid-main">
+
+      <!-- Left: Interactive Blueprint -->
+      <section class="card">
+        <div class="toolbar">
+          <div class="segmented">
+            <button id="viewFront" class="seg-btn active">Ön Görünüm</button>
+            <button id="viewBack" class="seg-btn">Arka Görünüm</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="toggleHoodMode" class="btn">Kapüşon: Sabit</button>
+            <button id="toggleExplode" class="btn">Parçaları Ayır (Patlat)</button>
+            <button id="toggleDims" class="btn btn-active">Ölçüler: Açık</button>
+          </div>
+        </div>
+
+        <div class="canvas-area">
+          <svg id="blueprintSvg" class="blueprint-svg" viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modüler Kemik Fermuarlı Hoodie Teknik Çizim">
+            <defs>
+              <linearGradient id="fabricShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+                <stop offset="16%" stop-color="#ffffff" stop-opacity="0.04"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+                <stop offset="84%" stop-color="#000000" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+              </linearGradient>
+              <linearGradient id="hoodInteriorShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+              </linearGradient>
+              <pattern id="ribPattern" width="5" height="10" patternUnits="userSpaceOnUse">
+                <line x1="2.5" y1="0" x2="2.5" y2="10" stroke="#000000" stroke-opacity="0.24" stroke-width="1.2"/>
+                <line x1="4.2" y1="0" x2="4.2" y2="10" stroke="#ffffff" stroke-opacity="0.08" stroke-width="0.8"/>
+              </pattern>
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="currentColor" />
+              </marker>
+            </defs>
+
+            <!-- Frame & Centerline -->
+            <g stroke="var(--muted)" stroke-opacity="0.38" stroke-width="1" fill="none">
+              <path d="M16 32 L16 16 L32 16" />
+              <path d="M544 32 L544 16 L528 16" />
+              <path d="M16 438 L16 454 L32 454" />
+              <path d="M544 438 L544 454 L528 454" />
+              <line x1="280" y1="24" x2="280" y2="446" stroke-dasharray="6 4" stroke-opacity="0.25" />
+            </g>
+
+            <!-- Tags -->
+            <text id="svgViewTag" x="26" y="34" font-size="12" font-family="ui-monospace, monospace" fill="var(--muted)">GÖRÜNÜM: ÖN (FRONT) • #5 VİSLON MAT SİYAH</text>
+            <text id="svgModeTag" x="534" y="34" text-anchor="end" font-size="12" font-family="ui-monospace, monospace" fill="var(--muted)">KAPÜŞON: SABİT</text>
+
+            <!-- LEFT SLEEVE (Wearer's Right / Viewer's Left) -->
+            <g id="leftSleeveGroup" class="sleeve-left">
+              <path id="fillLeftSleeve" d="M 164 138 L 114 242 L 78 358 L 122 370 L 160 272 L 178 236 Z" fill="#2F5233" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M 164 138 L 114 242 L 78 358 L 122 370 L 160 272 L 178 236 Z" fill="url(#fabricShade)" pointer-events="none"/>
+              <!-- Anti-snag ekstrafor edge (exploded) -->
+              <line x1="162" y1="140" x2="176" y2="234" stroke="#d1d5db" stroke-width="2" stroke-opacity="0.6" class="zipper-gap-indicator"/>
+              <!-- Fixed Matte Black #5 Vislon Pin Half (exploded) -->
+              <line x1="165" y1="138" x2="179" y2="236" stroke="#111317" stroke-width="6.5" class="zipper-gap-indicator"/>
+              <line x1="165" y1="138" x2="179" y2="236" stroke="#4b5563" stroke-width="4" stroke-dasharray="3.5 3" class="zipper-gap-indicator"/>
+              <!-- Left Cuff (Matches Left Sleeve) -->
+              <path id="fillLeftCuff" d="M 78 358 L 122 370 L 116 396 L 74 384 Z" fill="#2F5233" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M 78 358 L 122 370 L 116 396 L 74 384 Z" fill="url(#ribPattern)" pointer-events="none"/>
+              <path d="M 142 228 Q 152 238 159 248" fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.2"/>
+              <g class="zipper-gap-indicator">
+                <rect x="126" y="162" width="24" height="18" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+                <text x="138" y="175" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, monospace" fill="var(--text)">R</text>
+              </g>
+            </g>
+
+            <!-- RIGHT SLEEVE (Wearer's Left / Viewer's Right) -->
+            <g id="rightSleeveGroup" class="sleeve-right">
+              <path id="fillRightSleeve" d="M 396 138 L 446 242 L 482 358 L 438 370 L 400 272 L 382 236 Z" fill="#C2593F" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M 396 138 L 446 242 L 482 358 L 438 370 L 400 272 L 382 236 Z" fill="url(#fabricShade)" pointer-events="none"/>
+              <line x1="398" y1="140" x2="384" y2="234" stroke="#d1d5db" stroke-width="2" stroke-opacity="0.6" class="zipper-gap-indicator"/>
+              <!-- Fixed Matte Black #5 Vislon Pin Half (exploded) -->
+              <line x1="395" y1="138" x2="381" y2="236" stroke="#111317" stroke-width="6.5" class="zipper-gap-indicator"/>
+              <line x1="395" y1="138" x2="381" y2="236" stroke="#4b5563" stroke-width="4" stroke-dasharray="3.5 3" class="zipper-gap-indicator"/>
+              <!-- Right Cuff (Matches Right Sleeve) -->
+              <path id="fillRightCuff" d="M 482 358 L 438 370 L 444 396 L 486 384 Z" fill="#C2593F" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M 482 358 L 438 370 L 444 396 L 486 384 Z" fill="url(#ribPattern)" pointer-events="none"/>
+              <path d="M 418 228 Q 408 238 401 248" fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.2"/>
+              <g class="zipper-gap-indicator">
+                <rect x="410" y="162" width="24" height="18" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+                <text x="422" y="175" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, monospace" fill="var(--text)">L</text>
+              </g>
+            </g>
+
+            <!-- CORE BODY -->
+            <g id="coreBodyGroup">
+              <path id="fillBody" d="M 226 102 Q 280 124 334 102 L 396 138 L 382 236 L 380 380 L 180 380 L 178 236 L 164 138 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M 226 102 Q 280 124 334 102 L 396 138 L 382 236 L 380 380 L 180 380 L 178 236 L 164 138 Z" fill="url(#fabricShade)" pointer-events="none"/>
+
+              <!-- Kangaroo Pocket (Front Only) -->
+              <g id="kangarooPocket">
+                <path id="fillPocket" d="M 218 278 L 342 278 L 356 320 L 352 374 L 208 374 L 204 320 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 218 278 L 342 278 L 356 320 L 352 374 L 208 374 L 204 320 Z" fill="#000000" fill-opacity="0.09" pointer-events="none"/>
+                <path d="M 221 283 L 339 283" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 2"/>
+                <path d="M 218 278 L 204 320" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2"/>
+                <path d="M 342 278 L 356 320" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2"/>
+              </g>
+
+              <!-- Hem Ribbing (Included in Body Color) -->
+              <path id="fillHem" d="M 180 380 L 380 380 L 378 412 L 182 412 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M 180 380 L 380 380 L 378 412 L 182 412 Z" fill="url(#ribPattern)" pointer-events="none"/>
+
+              <!-- Anti-Snag Internal Placket (visible when exploded) -->
+              <path d="M 164 138 L 178 236 L 185 234 L 172 140 Z" fill="#e5e7eb" fill-opacity="0.65" class="zipper-gap-indicator"/>
+              <path d="M 396 138 L 382 236 L 375 234 L 388 140 Z" fill="#e5e7eb" fill-opacity="0.65" class="zipper-gap-indicator"/>
+
+              <!-- FIXED SIGNATURE MATTE BLACK #5 VISLON (KEMİK) ZIPPER TRACKS -->
+              <g id="zipTrackLeft">
+                <line x1="164" y1="138" x2="178" y2="236" stroke="#0b0d11" stroke-width="9.5" stroke-linecap="butt"/>
+                <line x1="164" y1="138" x2="178" y2="236" stroke="#3f4654" stroke-width="5.2" stroke-dasharray="3.8 2.6" stroke-linecap="butt"/>
+                <line x1="164" y1="138" x2="178" y2="236" stroke="#111317" stroke-width="2.4" stroke-dasharray="3.8 2.6" stroke-linecap="butt"/>
+                <line x1="172" y1="139" x2="185" y2="235" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 2"/>
+                <rect x="172" y="230" width="10" height="15" rx="2.5" fill="#1f242d" stroke="#6b7280" stroke-width="1.1"/>
+              </g>
+              <g id="zipTrackRight">
+                <line x1="396" y1="138" x2="382" y2="236" stroke="#0b0d11" stroke-width="9.5" stroke-linecap="butt"/>
+                <line x1="396" y1="138" x2="382" y2="236" stroke="#3f4654" stroke-width="5.2" stroke-dasharray="3.8 2.6" stroke-linecap="butt"/>
+                <line x1="396" y1="138" x2="382" y2="236" stroke="#111317" stroke-width="2.4" stroke-dasharray="3.8 2.6" stroke-linecap="butt"/>
+                <line x1="388" y1="139" x2="375" y2="235" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 2"/>
+                <rect x="378" y="230" width="10" height="15" rx="2.5" fill="#1f242d" stroke="#6b7280" stroke-width="1.1"/>
+              </g>
+
+              <!-- Neckline Modular Zipper Track (Only in Modular Hood Mode) -->
+              <g id="neckZipTrack" style="display:none;">
+                <path d="M 228 106 Q 280 128 332 106" fill="none" stroke="#0b0d11" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M 228 106 Q 280 128 332 106" fill="none" stroke="#4b5563" stroke-width="2.8" stroke-dasharray="3 2.5"/>
+              </g>
+            </g>
+
+            <!-- HOOD MODULE -->
+            <g id="hoodModuleGroup" class="hood-module">
+              <g id="hoodFrontSvg">
+                <path id="fillHoodInner" d="M 226 102 C 218 54 242 36 280 36 C 318 36 342 54 334 102 Q 280 126 226 102 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M 238 102 C 234 64 252 48 280 48 C 308 48 326 64 322 102 Q 280 122 238 102 Z" fill="url(#hoodInteriorShade)" pointer-events="none"/>
+                <path id="fillHoodLeft" d="M 226 102 C 218 56 240 36 280 36 L 280 48 C 254 48 240 68 248 102 L 292 120 L 266 126 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.4" stroke-linejoin="round"/>
+                <path id="fillHoodRight" d="M 334 102 C 342 56 320 36 280 36 L 280 48 C 306 48 320 68 312 102 L 268 120 L 294 126 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.4" stroke-linejoin="round"/>
+                <line x1="270" y1="37" x2="270" y2="48" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
+                <line x1="290" y1="37" x2="290" y2="48" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
+              </g>
+              <g id="hoodBackSvg" style="display:none;">
+                <path id="fillHoodBack" d="M 226 102 C 220 72 246 56 280 56 C 314 56 340 72 334 102 L 348 164 Q 280 198 212 164 Z" fill="#1F242D" stroke="var(--svg-stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M 226 102 C 220 72 246 56 280 56 C 314 56 340 72 334 102 L 348 164 Q 280 198 212 164 Z" fill="url(#fabricShade)" pointer-events="none"/>
+                <path d="M 262 58 L 256 178" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 2"/>
+                <path d="M 298 58 L 304 178" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 2"/>
+              </g>
+            </g>
+
+            <!-- Exploded Arrows -->
+            <g class="zipper-gap-indicator" style="color: var(--accent);" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" fill="none">
+              <line x1="138" y1="190" x2="168" y2="190" marker-end="url(#arrow)"/>
+              <line x1="422" y1="190" x2="392" y2="190" marker-end="url(#arrow)"/>
+            </g>
+            <g class="hood-gap-indicator" style="color: var(--accent);" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" fill="none">
+              <line x1="280" y1="100" x2="280" y2="122" marker-end="url(#arrow)"/>
+            </g>
+
+            <!-- DIMENSIONS OVERLAY -->
+            <g id="dimsOverlay" style="color: var(--muted);" stroke="currentColor" fill="currentColor" font-family="ui-monospace, monospace" font-size="12">
+              <line x1="164" y1="124" x2="164" y2="66" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+              <line x1="396" y1="124" x2="396" y2="66" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+              <line x1="164" y1="74" x2="220" y2="74" stroke-width="1" marker-start="url(#arrow)"/>
+              <line x1="340" y1="74" x2="396" y2="74" stroke-width="1" marker-end="url(#arrow)"/>
+              <text x="170" y="68" stroke="none" font-weight="600">C: 61cm</text>
+
+              <line x1="184" y1="258" x2="376" y2="258" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <rect x="234" y="248" width="92" height="18" rx="3" fill="var(--surface)" stroke="none"/>
+              <text x="280" y="261" text-anchor="middle" stroke="none" font-weight="600">B: 63 cm</text>
+
+              <line x1="518" y1="102" x2="518" y2="412" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <line x1="340" y1="102" x2="522" y2="102" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.4"/>
+              <line x1="384" y1="412" x2="522" y2="412" stroke-width="0.8" stroke-dasharray="3 3" stroke-opacity="0.4"/>
+              <rect x="480" y="248" width="70" height="18" rx="3" fill="var(--surface)" stroke="none"/>
+              <text x="515" y="261" text-anchor="middle" stroke="none" font-weight="600">A: 70cm</text>
+
+              <rect x="172" y="426" width="216" height="22" rx="4" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/>
+              <text x="280" y="441" text-anchor="middle" stroke="none" font-weight="600" fill="var(--text)">E: 52 cm #5 VİSLON SABİT</text>
+            </g>
+
+            <!-- HOTSPOTS (1-6) -->
+            <g id="hotspotsGroup">
+              <g class="hotspot-btn" data-spot="1" transform="translate(164, 138)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">1</text>
+              </g>
+              <g class="hotspot-btn" data-spot="2" transform="translate(389, 186)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">2</text>
+              </g>
+              <g class="hotspot-btn" data-spot="3" transform="translate(178, 236)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">3</text>
+              </g>
+              <g class="hotspot-btn" data-spot="4" transform="translate(280, 62)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">4</text>
+              </g>
+              <g class="hotspot-btn" data-spot="5" transform="translate(280, 324)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">5</text>
+              </g>
+              <g class="hotspot-btn" data-spot="6" transform="translate(462, 368)">
+                <circle r="11" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-fg)">6</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Callout Bar -->
+        <div class="callout-bar">
+          <div id="spotBadge" class="spot-badge">2</div>
+          <div>
+            <div class="callout-head">
+              <h3 id="spotTitle" class="callout-title">#5 Vislon Mat Siyah Kemik Fermuar + Anti-Snag Koruması</h3>
+              <span id="spotTag" class="callout-tag">YKK VSO-56 • 52 CM</span>
+            </div>
+            <p id="spotDesc" class="callout-desc">
+              Tüm koleksiyonda tek standart Mat Siyah #5 Vislon kemik fermuar kullanılır (MOQ avantajı). İki yüz 1.5 cm pamuklu ekstrafor biye ve 4 mm çima ile kapatılarak şardon tüylerinin dişlere takılması engellenir.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel -->
+      <aside class="side-stack">
+
+        <!-- Color Combinator -->
+        <div class="card card-pad">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Renk Kombinatörü</h2>
+              <p class="panel-sub">Gövde ve değiştirilebilir kol modüllerini dene</p>
+            </div>
+            <label class="check-label">
+              <input id="syncSleeves" type="checkbox" />
+              <span>Kolları Eşitle</span>
+            </label>
+          </div>
+
+          <div class="preset-row" id="presetBar"></div>
+
+          <!-- 4 Clean Tabs -->
+          <div class="part-tabs" id="partTabs">
+            <button data-part="body" class="part-tab active">Gövde</button>
+            <button data-part="hood" class="part-tab">Kapüşon</button>
+            <button data-part="leftSleeve" class="part-tab">Sağ Kol</button>
+            <button data-part="rightSleeve" class="part-tab">Sol Kol</button>
+          </div>
+
+          <div class="swatch-meta">
+            <span id="activePartLabel" style="font-weight: 600;">Seçili Parça: Gövde (Etek Ribanası Dahil)</span>
+            <span id="activeColorHex" class="mono" style="color: var(--muted);">#1F242D</span>
+          </div>
+
+          <div id="swatchGrid" class="swatch-grid"></div>
+
+          <div class="color-footer">
+            <label class="custom-picker">
+              <span>Özel Renk:</span>
+              <input id="customColorInput" type="color" value="#1f242d" />
+            </label>
+            <span id="comboCodePreview" class="mono" style="color: var(--muted);"></span>
+          </div>
+
+          <div class="info-note">
+            <strong>Sabit Standartlar:</strong> Etek ribanası <strong>Gövde</strong> ile, manşet ribanaları <strong>kendi kol rengiyle</strong> otomatik eşleşir. Kemik fermuar tüm renklerde imza <strong>Mat Siyah #5 Vislon</strong> olarak sabitlenmiştir.
+          </div>
+        </div>
+
+        <!-- Anti-Snag Cross Section -->
+        <div class="card card-pad">
+          <div class="panel-head" style="margin-bottom: 10px;">
+            <h2 class="panel-title">Şardonlu + Kemik Fermuar Anti-Snag Kesiti</h2>
+            <span class="callout-tag">KESİT A-A</span>
+          </div>
+          <svg viewBox="0 0 420 162" style="width: 100%; height: auto; background: var(--bg); border-radius: 10px; border: 1px solid var(--border);">
+            <text x="12" y="18" font-size="12" font-family="ui-monospace, monospace" fill="var(--muted)">DIŞ YÜZEY (4mm Çima Dikişli)</text>
+            <text x="12" y="152" font-size="12" font-family="ui-monospace, monospace" fill="var(--muted)">İÇ YÜZEY (Tene Bakan — Sıfır Tüy Teması)</text>
+
+            <rect x="14" y="34" width="160" height="22" rx="2" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="94" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Gövde (Şardonlu)</text>
+
+            <rect x="246" y="34" width="160" height="22" rx="2" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="326" y="49" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Kol (Şardonlu)</text>
+
+            <rect x="178" y="30" width="64" height="28" rx="4" fill="#111317" stroke="var(--accent)" stroke-width="1.8"/>
+            <text x="210" y="48" text-anchor="middle" font-size="12" font-weight="700" font-family="ui-monospace, monospace" fill="#f3f5f8">#5 KEMİK</text>
+
+            <rect x="92" y="64" width="102" height="22" rx="3" fill="var(--chart-4)" fill-opacity="0.25" stroke="var(--chart-4)" stroke-width="1.4"/>
+            <text x="143" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">1.5cm Ekstrafor</text>
+
+            <rect x="226" y="64" width="102" height="22" rx="3" fill="var(--chart-4)" fill-opacity="0.25" stroke="var(--chart-4)" stroke-width="1.4"/>
+            <text x="277" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">1.5cm Ekstrafor</text>
+
+            <rect x="116" y="96" width="188" height="26" rx="6" fill="var(--chart-3)" fill-opacity="0.25" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="210" y="113" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">2.5 cm İç Süprem Konfor Patı</text>
+
+            <line x1="158" y1="56" x2="158" y2="96" stroke="var(--text)" stroke-width="1.3" stroke-dasharray="2 2"/>
+            <line x1="262" y1="56" x2="262" y2="64" stroke="var(--text)" stroke-width="1.3" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+
+        <!-- Quick Production Metrics -->
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-k">Fermuar Standardı</div>
+            <div class="metric-v">YKK #5 Vislon Siyah</div>
+            <div class="metric-s">52 cm sabit, tek renk MOQ avantajı</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Yedek Kol SKU Sihri</div>
+            <div class="metric-v">Sadece 2 Kol Boyu</div>
+            <div class="metric-s">S-M (55 cm) & L-XL (59 cm)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Ana Kumaş</div>
+            <div class="metric-v">400–430 GSM 3 İplik</div>
+            <div class="metric-s">Kısa şardon (B planı: French Terry)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-k">Pilot Seri (Drop 1)</div>
+            <div class="metric-v">210 Hoodie + 200 Kol</div>
+            <div class="metric-s">3 Baz Gövde + 4 Ekstra Kol Paketi</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Technical Grading Table -->
+    <section class="card specs-section">
+      <div class="toolbar">
+        <div>
+          <strong style="font-size: 14px;">Ölçü Tablosu (Unisex Boxy Drop-Shoulder Hoodie — cm)</strong>
+        </div>
+        <span class="callout-tag">GENEL TOLERANS ±1.0 CM • KOL EVİ ±0.3 CM</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ölçü Noktası</th>
+              <th>S</th>
+              <th>M</th>
+              <th>L</th>
+              <th>XL</th>
+              <th>Üretim Notu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A — Gövde Boyu</strong> (HPS–Etek)</td><td>67</td><td>70</td><td>73</td><td>76</td><td>Boxy oran</td></tr>
+            <tr><td><strong>B — Göğüs Genişliği</strong> (Yarım)</td><td>60</td><td>63</td><td>66</td><td>69</td><td>Oversize kesim</td></tr>
+            <tr><td><strong>C — Omuz Genişliği</strong> (Düşük Omuz)</td><td>58</td><td>61</td><td>64</td><td>67</td><td>Düz fermuar hattı</td></tr>
+            <tr class="highlight-row"><td><strong>D / E — Kol Evi & #5 Vislon Fermuar</strong></td><td>26 / 52 cm</td><td>26 / 52 cm</td><td>26 / 52 cm</td><td>26 / 52 cm</td><td>EVRENSEL SABİT STANDART</td></tr>
+            <tr><td><strong>F — Kol Boyu</strong> (Fermuar–Manşet)</td><td>54</td><td>56</td><td>58</td><td>60</td><td>Ekstra kolda 2 boy (55 / 59 cm)</td></tr>
+            <tr><td><strong>H — Manşet & Etek Ribana</strong></td><td>7.0</td><td>7.0</td><td>7.0</td><td>7.0</td><td>Gövde ve kol rengiyle uyumlu</td></tr>
+            <tr><td><strong>I — Kapüşon (Yükseklik × Derinlik)</strong></td><td>37 × 28</td><td>38 × 29</td><td>38 × 29</td><td>39 × 30</td><td>Çift kat, 3 parçalı dik form</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const PALETTE = [
+      { name: 'Antrasit', hex: '#1F242D' },
+      { name: 'Siyah', hex: '#111317' },
+      { name: 'Ekru', hex: '#EAE5DA' },
+      { name: 'Melanj Gri', hex: '#9CA3AF' },
+      { name: 'Orman Yeşili', hex: '#2F5233' },
+      { name: 'Kiremit', hex: '#C2593F' },
+      { name: 'Lacivert', hex: '#1E3A5F' },
+      { name: 'Kobalt', hex: '#2563EB' },
+      { name: 'Bordo', hex: '#6B2135' },
+      { name: 'Kum Beji', hex: '#C9B79C' },
+      { name: 'Sinyal Turuncu', hex: '#F97316' },
+      { name: 'Asit Lime', hex: '#A3E635' },
+      { name: 'Adaçayı', hex: '#7D9B76' },
+      { name: 'Lila', hex: '#A78BFA' },
+      { name: 'Hardal', hex: '#D99B26' },
+      { name: 'Buz Mavi', hex: '#7DD3FC' }
+    ];
+
+    const PRESETS = [
+      { name: 'Earth Split', colors: { body: '#1F242D', hood: '#1F242D', leftSleeve: '#2F5233', rightSleeve: '#C2593F' } },
+      { name: '3-Way Block', colors: { body: '#EAE5DA', hood: '#1E3A5F', leftSleeve: '#C2593F', rightSleeve: '#2F5233' } },
+      { name: 'Mono Stealth', colors: { body: '#111317', hood: '#111317', leftSleeve: '#1F242D', rightSleeve: '#1F242D' } },
+      { name: 'Sand & Cobalt', colors: { body: '#C9B79C', hood: '#1F242D', leftSleeve: '#2563EB', rightSleeve: '#2563EB' } },
+      { name: 'Forest Cream', colors: { body: '#2F5233', hood: '#2F5233', leftSleeve: '#EAE5DA', rightSleeve: '#EAE5DA' } }
+    ];
+
+    const HOTSPOTS = {
+      1: {
+        title: 'Düşük Omuz (Drop-Shoulder) Düz Eksen',
+        tag: 'KEMİK FERMUAR İÇİN ZORUNLU',
+        desc: 'Kemik (Vislon) dişler naylon spirale göre daha tok olduğu için kavisli kol evinde kırılma yapar. Düşük omuz hattı kol bağlantısını düzleştirerek akıcı fermuar çalışması sağlar.'
+      },
+      2: {
+        title: '#5 Vislon Mat Siyah Kemik Fermuar + Anti-Snag Koruması',
+        tag: 'YKK VSO-56 • 52 CM',
+        desc: 'Tüm koleksiyonda tek standart Mat Siyah #5 Vislon kemik fermuar kullanılır (MOQ avantajı). İki yüz 1.5 cm pamuklu ekstrafor biye ve 4 mm çima ile kapatılarak şardon tüylerinin dişlere takılması engellenir.'
+      },
+      3: {
+        title: 'Koltuk Altı Fermuar Garajı & Auto-Lock Elcik',
+        tag: 'GİZLİ PARK CEBİ',
+        desc: 'Fermuar koltuk altından başlayıp önden yukarı 360° döner. Kendinden kilitli (Auto-Lock) elcik 2 cm garaja park eder; hareket halindeyken açılmaz ve cilde batmaz.'
+      },
+      4: {
+        title: 'Çift Katlı 3 Parçalı Kapüşon (Sabit / Modüler Seçeneği)',
+        tag: 'KORDONSIZ DİK FORM',
+        desc: 'Sabit modelde maksimum boyun konforu ve düşük maliyet; Modüler modelde (44 cm gizli yaka fermuarı) kapüşon rengini değiştirme veya çıkarıp crewneck gibi giyme esnekliği sunar.'
+      },
+      5: {
+        title: 'Ponteriz Güçlendirmeli Kanguru Cep',
+        tag: 'ÇİFT İĞNE ÜST DİKİŞ',
+        desc: 'Boxy gövde oranına uygun geniş kanguru cep. Giriş köşeleri yırtılmaya karşı ponteriz (bartack) ile güçlendirilir; gövde kumaşı ve etek ribanasıyla bütünleşik üretilir.'
+      },
+      6: {
+        title: 'Solo Sleeve Pack (Ekstra Kol İş Modeli)',
+        tag: '2 KOL BOYU: S-M & L-XL',
+        desc: '52 cm sabit kol evi sayesinde ekstra kol paketleri yalnızca 2 boyda (55 cm ve 59 cm) stoklanır. Her kol kendi renginde 2×2 manşet ribanasıyla gelir.'
+      }
+    };
+
+    const PART_LABELS = {
+      body: 'Gövde (Etek Ribanası Dahil)',
+      hood: 'Kapüşon (Çift Kat)',
+      leftSleeve: 'Sağ Kol (Manşet Dahil)',
+      rightSleeve: 'Sol Kol (Manşet Dahil)'
+    };
+
+    const state = {
+      colors: { ...PRESETS[0].colors },
+      activePart: 'body',
+      view: 'front',
+      exploded: false,
+      showDims: true,
+      modularHood: false,
+      syncSleeves: false,
+      theme: 'dark'
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function validHex(val) {
+      return /^#[0-9A-Fa-f]{6}$/.test(val);
+    }
+
+    function loadFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const b = params.get('b');
+        const h = params.get('h');
+        const ls = params.get('ls');
+        const rs = params.get('rs');
+        const mh = params.get('mh');
+        const v = params.get('v');
+        if (b && validHex('#' + b)) state.colors.body = '#' + b.toUpperCase();
+        if (ls && validHex('#' + ls)) state.colors.leftSleeve = '#' + ls.toUpperCase();
+        if (rs && validHex('#' + rs)) state.colors.rightSleeve = '#' + rs.toUpperCase();
+        if (mh === '1') {
+          state.modularHood = true;
+          if (h && validHex('#' + h)) state.colors.hood = '#' + h.toUpperCase();
+        } else {
+          state.colors.hood = state.colors.body;
+        }
+        if (v === 'back') state.view = 'back';
+      } catch (_) {}
+    }
+
+    function buildShareUrl() {
+      const strip = (c) => c.replace('#', '').toUpperCase();
+      const params = new URLSearchParams();
+      params.set('b', strip(state.colors.body));
+      params.set('ls', strip(state.colors.leftSleeve));
+      params.set('rs', strip(state.colors.rightSleeve));
+      if (state.modularHood) {
+        params.set('mh', '1');
+        params.set('h', strip(state.colors.hood));
+      }
+      if (state.view === 'back') params.set('v', 'back');
+      const base = window.location.origin === 'null'
+        ? window.location.href.split('?')[0]
+        : `${window.location.origin}${window.location.pathname}`;
+      return `${base}?${params.toString()}`;
+    }
+
+    function syncUrlSilent() {
+      try {
+        if (window.history && window.history.replaceState) {
+          const url = buildShareUrl();
+          window.history.replaceState(null, '', url);
+        }
+      } catch (_) {}
+    }
+
+    function getComboCode() {
+      const s = (h) => h.replace('#', '').toUpperCase();
+      return `HD-${s(state.colors.body)}-${s(state.colors.leftSleeve)}-${s(state.colors.rightSleeve)}`;
+    }
+
+    function applyColors() {
+      // Body + Kangaroo Pocket + Hem Ribana
+      document.getElementById('fillBody').setAttribute('fill', state.colors.body);
+      document.getElementById('fillPocket').setAttribute('fill', state.colors.body);
+      document.getElementById('fillHem').setAttribute('fill', state.colors.body);
+
+      // Hood
+      const hoodCol = state.modularHood ? state.colors.hood : state.colors.body;
+      document.getElementById('fillHoodInner').setAttribute('fill', hoodCol);
+      document.getElementById('fillHoodLeft').setAttribute('fill', hoodCol);
+      document.getElementById('fillHoodRight').setAttribute('fill', hoodCol);
+      document.getElementById('fillHoodBack').setAttribute('fill', hoodCol);
+
+      // Sleeves + Matching Cuffs
+      document.getElementById('fillLeftSleeve').setAttribute('fill', state.colors.leftSleeve);
+      document.getElementById('fillLeftCuff').setAttribute('fill', state.colors.leftSleeve);
+      document.getElementById('fillRightSleeve').setAttribute('fill', state.colors.rightSleeve);
+      document.getElementById('fillRightCuff').setAttribute('fill', state.colors.rightSleeve);
+
+      const hex = state.colors[state.activePart].toUpperCase();
+      document.getElementById('activeColorHex').textContent = hex;
+      document.getElementById('customColorInput').value = state.colors[state.activePart];
+      document.getElementById('comboCodePreview').textContent = getComboCode();
+
+      renderSwatches();
+      syncUrlSilent();
+    }
+
+    function setPartColor(hex) {
+      state.colors[state.activePart] = hex.toUpperCase();
+      if (state.activePart === 'body' && !state.modularHood) {
+        state.colors.hood = hex.toUpperCase();
+      }
+      if (state.syncSleeves && (state.activePart === 'leftSleeve' || state.activePart === 'rightSleeve')) {
+        state.colors.leftSleeve = hex.toUpperCase();
+        state.colors.rightSleeve = hex.toUpperCase();
+      }
+      applyColors();
+    }
+
+    function renderSwatches() {
+      const grid = document.getElementById('swatchGrid');
+      grid.innerHTML = '';
+      const current = state.colors[state.activePart].toUpperCase();
+      PALETTE.forEach(item => {
+        const btn = document.createElement('button');
+        btn.title = `${item.name} (${item.hex})`;
+        btn.className = `swatch ${current === item.hex.toUpperCase() ? 'selected' : ''}`;
+        btn.style.backgroundColor = item.hex;
+        btn.addEventListener('click', () => setPartColor(item.hex));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPresets() {
+      const bar = document.getElementById('presetBar');
+      bar.innerHTML = '';
+      PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'preset-pill';
+        btn.innerHTML = `
+          <span class="preset-dots">
+            <span style="background:${p.colors.body}"></span>
+            <span style="background:${p.colors.leftSleeve}"></span>
+            <span style="background:${p.colors.rightSleeve}"></span>
+          </span>
+          <span>${p.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.colors = { ...p.colors };
+          const needsModular = p.colors.hood !== p.colors.body;
+          if (needsModular !== state.modularHood) {
+            setHoodMode(needsModular);
+          }
+          applyColors();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function setHoodMode(isModular) {
+      state.modularHood = isModular;
+      const btn = document.getElementById('toggleHoodMode');
+      btn.textContent = state.modularHood ? 'Kapüşon: Fermuarlı Modüler' : 'Kapüşon: Sabit';
+      btn.classList.toggle('btn-active', state.modularHood);
+      document.getElementById('blueprintSvg').classList.toggle('modular-hood', state.modularHood);
+      document.getElementById('neckZipTrack').style.display = state.modularHood ? '' : 'none';
+      document.getElementById('svgModeTag').textContent = state.modularHood ? 'KAPÜŞON: MODÜLER (44 CM)' : 'KAPÜŞON: SABİT';
+      if (!state.modularHood) {
+        state.colors.hood = state.colors.body;
+      }
+      applyColors();
+    }
+
+    function setView(v) {
+      state.view = v;
+      const isFront = v === 'front';
+      document.getElementById('viewFront').classList.toggle('active', isFront);
+      document.getElementById('viewBack').classList.toggle('active', !isFront);
+      document.getElementById('svgViewTag').textContent = isFront
+        ? 'GÖRÜNÜM: ÖN (FRONT) • #5 VİSLON MAT SİYAH'
+        : 'GÖRÜNÜM: ARKA (BACK) • #5 VİSLON MAT SİYAH';
+      document.getElementById('kangarooPocket').style.display = isFront ? '' : 'none';
+      document.getElementById('hoodFrontSvg').style.display = isFront ? '' : 'none';
+      document.getElementById('hoodBackSvg').style.display = isFront ? 'none' : '';
+      syncUrlSilent();
+    }
+
+    // Event Bindings
+    document.getElementById('toggleHoodMode').addEventListener('click', () => setHoodMode(!state.modularHood));
+    document.getElementById('viewFront').addEventListener('click', () => setView('front'));
+    document.getElementById('viewBack').addEventListener('click', () => setView('back'));
+
+    document.querySelectorAll('.part-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.activePart = tab.dataset.part;
+        if (state.activePart === 'hood' && !state.modularHood) {
+          setHoodMode(true);
+        }
+        document.querySelectorAll('.part-tab').forEach(t => t.classList.toggle('active', t.dataset.part === state.activePart));
+        document.getElementById('activePartLabel').textContent = `Seçili Parça: ${PART_LABELS[state.activePart]}`;
+        applyColors();
+      });
+    });
+
+    document.getElementById('customColorInput').addEventListener('input', (e) => setPartColor(e.target.value));
+
+    document.getElementById('syncSleeves').addEventListener('change', (e) => {
+      state.syncSleeves = e.target.checked;
+      if (state.syncSleeves) {
+        state.colors.rightSleeve = state.colors.leftSleeve;
+        applyColors();
+      }
+    });
+
+    document.getElementById('toggleExplode').addEventListener('click', (e) => {
+      state.exploded = !state.exploded;
+      document.getElementById('blueprintSvg').classList.toggle('exploded', state.exploded);
+      e.target.textContent = state.exploded ? 'Parçaları Birleştir' : 'Parçaları Ayır (Patlat)';
+      e.target.classList.toggle('btn-active', state.exploded);
+    });
+
+    document.getElementById('toggleDims').addEventListener('click', (e) => {
+      state.showDims = !state.showDims;
+      document.getElementById('dimsOverlay').style.display = state.showDims ? '' : 'none';
+      e.target.textContent = state.showDims ? 'Ölçüler: Açık' : 'Ölçüler: Kapalı';
+      e.target.classList.toggle('btn-active', state.showDims);
+    });
+
+    document.querySelectorAll('.hotspot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.spot;
+        const info = HOTSPOTS[id];
+        document.getElementById('spotBadge').textContent = id;
+        document.getElementById('spotTitle').textContent = info.title;
+        document.getElementById('spotTag').textContent = info.tag;
+        document.getElementById('spotDesc').textContent = info.desc;
+      });
+    });
+
+    document.getElementById('btnRandom').addEventListener('click', () => {
+      const pick = () => PALETTE[Math.floor(Math.random() * PALETTE.length)].hex;
+      state.colors.body = pick();
+      state.colors.hood = state.modularHood ? pick() : state.colors.body;
+      state.colors.leftSleeve = pick();
+      state.colors.rightSleeve = state.syncSleeves ? state.colors.leftSleeve : pick();
+      applyColors();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', (e) => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      e.target.textContent = state.theme === 'dark' ? 'Tema: Koyu' : 'Tema: Açık';
+    });
+
+    document.getElementById('btnShareLink').addEventListener('click', () => {
+      const url = buildShareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('Kombin paylaşım linki panoya kopyalandı!'))
+          .catch(() => showToast('Link adres çubuğunda güncellendi!'));
+      } else {
+        showToast('Link adres çubuğunda güncellendi!');
+      }
+    });
+
+    // Export High-Res PNG of Current Blueprint + Color Legend
+    document.getElementById('btnExportPng').addEventListener('click', () => {
+      const svgEl = document.getElementById('blueprintSvg');
+      const clone = svgEl.cloneNode(true);
+      const cs = getComputedStyle(document.documentElement);
+      const bgCol = cs.getPropertyValue('--bg').trim() || '#0c0e12';
+      const surfaceCol = cs.getPropertyValue('--surface').trim() || '#14171f';
+      const textCol = cs.getPropertyValue('--text').trim() || '#f3f5f8';
+      const mutedCol = cs.getPropertyValue('--muted').trim() || '#9aa4b8';
+      const borderCol = cs.getPropertyValue('--border').trim() || '#262c3a';
+      const accentCol = cs.getPropertyValue('--accent').trim() || '#f97316';
+      const svgStroke = cs.getPropertyValue('--svg-stroke').trim() || '#f3f5f8';
+
+      // Resolve CSS variables inside cloned SVG string for standalone Canvas rendering
+      let svgMarkup = new XMLSerializer().serializeToString(clone);
+      svgMarkup = svgMarkup
+        .replaceAll('var(--bg)', bgCol)
+        .replaceAll('var(--surface)', surfaceCol)
+        .replaceAll('var(--text)', textCol)
+        .replaceAll('var(--muted)', mutedCol)
+        .replaceAll('var(--border)', borderCol)
+        .replaceAll('var(--accent)', accentCol)
+        .replaceAll('var(--accent-fg)', '#ffffff')
+        .replaceAll('var(--svg-stroke)', svgStroke);
+
+      // Hide interactive hotspots in exported PNG for clean tech-pack look
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgMarkup, 'image/svg+xml');
+      const hs = doc.getElementById('hotspotsGroup');
+      if (hs) hs.remove();
+
+      // Apply exploded transforms inline if active
+      if (state.exploded) {
+        const ls = doc.getElementById('leftSleeveGroup');
+        const rs = doc.getElementById('rightSleeveGroup');
+        if (ls) ls.setAttribute('transform', 'translate(-36, 6)');
+        if (rs) rs.setAttribute('transform', 'translate(36, 6)');
+        if (state.modularHood) {
+          const hd = doc.getElementById('hoodModuleGroup');
+          if (hd) hd.setAttribute('transform', 'translate(0, -24)');
+        }
+        doc.querySelectorAll('.zipper-gap-indicator').forEach(el => el.setAttribute('opacity', '1'));
+        if (state.modularHood) {
+          doc.querySelectorAll('.hood-gap-indicator').forEach(el => el.setAttribute('opacity', '1'));
+        }
+      } else {
+        doc.querySelectorAll('.zipper-gap-indicator, .hood-gap-indicator').forEach(el => el.setAttribute('opacity', '0'));
+      }
+
+      const finalSvg = new XMLSerializer().serializeToString(doc.documentElement);
+      const blob = new Blob([finalSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 1120;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Draw SVG centered
+        ctx.drawImage(img, 40, 30, 1120, 940);
+
+        // Footer legend bar
+        ctx.fillStyle = surfaceCol;
+        ctx.fillRect(40, 990, 1120, 92);
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(40, 990, 1120, 92);
+
+        ctx.fillStyle = textCol;
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(`MODÜLER HOODIE KOMBINI • ${getComboCode()}`, 68, 1026);
+
+        ctx.fillStyle = mutedCol;
+        ctx.font = '16px monospace';
+        const hoodLabel = state.modularHood ? `Kapüşon: ${state.colors.hood}` : 'Kapüşon: Sabit (Gövde)';
+        ctx.fillText(`Gövde: ${state.colors.body}  |  Sağ Kol: ${state.colors.leftSleeve}  |  Sol Kol: ${state.colors.rightSleeve}  |  ${hoodLabel}  |  Fermuar: #5 Vislon Mat Siyah`, 68, 1060);
+
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = `moduler-hoodie-${getComboCode().toLowerCase()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Blueprint PNG olarak indirildi!');
+      };
+      img.src = url;
+    });
+
+    // Init
+    loadFromUrl();
+    renderPresets();
+    setHoodMode(state.modularHood);
+    setView(state.view);
+    applyColors();
+  </script>
+</body>
+</html>
